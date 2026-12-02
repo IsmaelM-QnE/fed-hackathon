@@ -1,6 +1,6 @@
 import {
-  classProbabilities, directionBadge, escapeHtml, fmtBps, fmtDate, fmtPct, isBaseline, modelKey, modelLabel,
-  primaryModel, probabilityBars, rateAfter, rateBefore, sparkline, verdictBadge,
+  directionBadge, escapeHtml, fmtBps, fmtMove, fmtDate, fmtPct, isBaseline, modelKey, modelLabel,
+  primaryModel, rateAfter, rateBars, rateBefore, rateOutcomes, sparkline, verdictBadge,
 } from "../format";
 import { latestMeeting, state } from "../store";
 import type { BankData } from "../types";
@@ -24,12 +24,13 @@ function bankCard(data: BankData): string {
       <div class="call-head">
         <div>
           <div class="eyebrow">Model call · ${escapeHtml(modelLabel(call))}</div>
-          <div class="call-main">${directionBadge(call.direction)} <span class="call-bps">${fmtBps(call.delta_bps)}</span></div>
+          <div class="call-main">${directionBadge(call.direction)} <span class="call-bps">${fmtMove(call.delta_bps)}</span></div>
         </div>
         <div class="call-conf"><span class="big">${fmtPct(call.confidence, 0)}</span><span class="eyebrow">confidence</span></div>
       </div>
-      ${probabilityBars(classProbabilities(call), call.direction)}
-      <p class="footnote">Distribution derived from the model's stated confidence; the remainder is split evenly across the other two outcomes.</p>
+      <div class="eyebrow ratebars-title">Probability by ${escapeHtml(info.rate_label.toLowerCase())} after the meeting</div>
+      ${rateBars(rateOutcomes(info, truth, call))}
+      <p class="footnote">The model states one move and a confidence. The remaining probability is split evenly between the other two directions, one 25 bp step from the current rate. These are not market-implied probabilities.</p>
     </div>` : `<p class="empty">No prediction recorded for this meeting.</p>`;
 
   return `

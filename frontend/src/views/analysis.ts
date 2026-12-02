@@ -1,6 +1,6 @@
 import {
-  classProbabilities, directionBadge, escapeHtml, fmtBps, fmtDate, fmtFeature, fmtPct, isBaseline, modelKey,
-  modelLabel, probabilityBars, rateAfter, rateBefore, verdictBadge,
+  directionBadge, escapeHtml, fmtBps, fmtDate, fmtFeature, fmtMove, fmtPct, isBaseline, modelKey,
+  modelLabel, rateAfter, rateBars, rateBefore, rateOutcomes, verdictBadge,
 } from "../format";
 import { activeBank, selectedMeeting, state } from "../store";
 import type { BankData, MeetingSummary, PredictionRecord } from "../types";
@@ -89,14 +89,14 @@ export function renderAnalysis(): string {
       <div>
         <div class="eyebrow">${escapeHtml(modelLabel(call))} · prompt ${escapeHtml(call.prompt_version ?? "v1")}</div>
         <h2 class="question">Why did the model expect the ${escapeHtml(data.info.body)} to ${call.direction.toUpperCase()}?</h2>
-        <div class="call-main">${directionBadge(call.direction)} <span class="call-bps">${fmtBps(call.delta_bps)}</span>
-          <span class="muted">· ${fmtPct(call.confidence, 0)} confidence</span></div>
+        <div class="call-main">${directionBadge(call.direction)} <span class="call-bps">${fmtMove(call.delta_bps)}</span>
+          <span class="muted">· ${fmtPct(call.confidence, 0)} confidence · rate expected at ${escapeHtml(rateOutcomes(data.info, truth, call).find((o) => o.isCall)?.label ?? "")}</span></div>
         <p class="conclusion">${escapeHtml(call.reasoning)}</p>
       </div>
       <div>
-        <div class="eyebrow">Probability distribution</div>
-        ${probabilityBars(classProbabilities(call), call.direction)}
-        <p class="footnote">Derived from stated confidence; remainder split evenly.</p>
+        <div class="eyebrow">Probability by rate after the meeting</div>
+        ${rateBars(rateOutcomes(data.info, truth, call))}
+        <p class="footnote">Derived from the model's stated confidence; the remainder is split evenly one 25 bp step either side. Not market-implied.</p>
       </div>
     </div>
     ${outcome}

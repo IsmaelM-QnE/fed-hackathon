@@ -150,3 +150,51 @@ export function sparkline(values: Array<number | null>, width = 120, height = 32
     <circle cx="${x(last.i).toFixed(1)}" cy="${y(last.v).toFixed(1)}" r="2.5" fill="var(--series-1)" stroke="var(--surface)" stroke-width="1.5"/>
   </svg>`;
 }
+
+export interface RateOutcome {
+  label: string;
+  probability: number;
+  isCall: boolean;
+  isCurrent: boolean;
+  isActual: boolean;
+}
+
+/**
+ * Probability per resulting policy-rate level, FedWatch-style. The model states one move and a
+ * confidence; the remainder is split evenly between the two other directions, placed one 25 bp
+ * step away from the current rate (the same split domain/metrics uses for the Brier score).
+ */
+export function rateOutcomes(bank: BankInfo, truth: GroundTruth, pred: PredictionRecord): RateOutcome[] {
+  const probs = classProbabilities(pred);
+  const moves: Record<RateDirection, number> = { cut: -25, hold: 0, hike: 25 };
+  moves[pred.direction] = pred.delta_bps;
+  const byMove = new Map<number, number>();
+  for (const direction of DIRECTIONS) {
+    byMove.set(moves[direction], (byMove.get(moves[direction]) ?? 0) + probs[direction]);
+  }
+  if (!byMove.has(truth.delta_bps)) byMove.set(truth.delta_bps, 0);
+  return [...byMove.entries()].sort((a, b) => a[0] - b[0]).map(([bps, probability]) => ({
+    label: fmtRate(bank, truth.prev_upper + bps / 100, truth.prev_lower + bps / 100),
+    probability,
+    isCall: bps === pred.delta_bps,
+    isCurrent: bps === 0,
+    isActual: bps === truth.delta_bps,
+  }));
+}
+
+export function rateBars(outcomes: RateOutcome[]): string {
+  return `<div class="ratebars" role="img" aria-label="Probability by resulting policy rate">${outcomes.map((o) => `
+    <div class="ratebar${o.isCall ? " ratebar-call" : ""}">
+      <span class="ratebar-value">${fmtPct(o.probability, 0)}</span>
+      <span class="ratebar-track"><span class="ratebar-fill" style="height:${Math.max(o.probability * 100, 1).toFixed(1)}%"></span></span>
+      <span class="ratebar-label">${o.label}</span>
+      <span class="ratebar-tags">${[
+        o.isCurrent ? "current" : "", o.isCall ? "model call" : "", o.isActual ? "decided" : "",
+      ].filter(Boolean).join(" · ") || "&nbsp;"}</span>
+    </div>`).join("")}</div>`;
+}
+
+/** Plain-language size of a move, so "0 bps" is never read as a probability. */
+export function fmtMove(bps: number): string {
+  return bps === 0 ? "no change" : fmtBps(bps);
+}
