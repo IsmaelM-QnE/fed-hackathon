@@ -128,9 +128,72 @@ export interface MeetingDetailResponse {
     derived_features: Record<string, number | null>;
     audit: Record<string, string>;
   };
-  prompts: {
-    v1: string;
-    v2: string;
-  };
+  prompts: Partial<Record<"v1" | "v2", string>>;
   predictions: PredictionRecord[];
+}
+
+export type BankCode = "fed" | "ecb";
+export type FeatureGroup = "inflation" | "labour" | "growth" | "financial" | "policy";
+export type FeatureUnit = "%" | "pp" | "k" | "index" | "level";
+
+export interface FeatureMeta {
+  key: string;
+  label: string;
+  group: FeatureGroup;
+  unit: FeatureUnit;
+  decimals: number;
+  series: string[];
+  description: string;
+}
+
+export interface SeriesMeta {
+  id: string;
+  label: string;
+  kind: string;
+  source: string;
+}
+
+export interface BankInfo {
+  code: BankCode;
+  name: string;
+  body: string;
+  region: string;
+  rate_label: string;
+  rate_kind: "range" | "single";
+  meetings: number;
+  first_decision: string | null;
+  last_decision: string | null;
+  has_ai: boolean;
+  data_notes: string[];
+  features: FeatureMeta[];
+  series: SeriesMeta[];
+}
+
+export interface BanksResponse {
+  banks: BankInfo[];
+}
+
+export type GroundTruth = MeetingDetailResponse["packet"]["ground_truth"];
+
+export interface MeetingSummary {
+  meeting_id: string;
+  decision_date: string;
+  cutoff_date: string;
+  ground_truth: GroundTruth;
+  derived_features: Record<string, number | null>;
+  audit: Record<string, string>;
+  predictions: PredictionRecord[];
+  prev_statement_date?: string | null;
+}
+
+export interface MeetingsResponse {
+  meetings: MeetingSummary[];
+}
+
+/** Everything the UI needs for one central bank, loaded once per session. */
+export interface BankData {
+  info: BankInfo;
+  meetings: MeetingSummary[];
+  evaluation: EvaluationResponse;
+  pipeline: StateResponse | null;
 }

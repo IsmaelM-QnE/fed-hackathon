@@ -5,12 +5,39 @@ import json
 import os
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from fed_pred.domain.exceptions import FedPredError
 from fed_pred.domain.leakage_guard import validate_packet_no_leakage
 from fed_pred.domain.models import FomcMeetingPacket, JsonRecord, PredictionResult
+
+
+@dataclass(frozen=True)
+class BankPaths:
+    """Where one central bank's dataset, checkpoints and results live under a workspace root."""
+    packets: Path
+    checkpoints: Path
+    results: Path
+    run_lock: Path
+    evaluation_lock: Path
+    raw: Path
+
+
+def bank_paths(root: Path, bank: str = "fed") -> BankPaths:
+    # The Fed keeps its original unprefixed locations so existing artifacts stay valid.
+    if bank == "fed":
+        return BankPaths(
+            root / "data/pit/fomc_packets.json", root / "artifacts/predictions_cache.jsonl",
+            root / "results", root / "artifacts/predictions_run.lock",
+            root / "results/evaluation.lock", root / "data/raw",
+        )
+    return BankPaths(
+        root / f"data/pit/{bank}_packets.json", root / f"artifacts/{bank}_predictions_cache.jsonl",
+        root / f"results/{bank}", root / f"artifacts/{bank}_predictions_run.lock",
+        root / f"results/{bank}_evaluation.lock", root / "data/raw",
+    )
 
 
 def atomic_write_text(path: Path, text: str) -> None:

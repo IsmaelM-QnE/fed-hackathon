@@ -67,8 +67,50 @@ class BaselinePredictor:
         return self.rule(packet, round_id)
 
 
+def spread_3m_dfr(packet: FomcMeetingPacket, round_id: str = "baseline") -> PredictionResult:
+    gap = packet.derived_features.get("spread_3m_target_mid")
+    if gap is None:
+        return _result(packet, round_id, "spread_3m_dfr", 0, "Three-month interbank rate is unavailable.", 1 / 3)
+    return _result(
+        packet, round_id, "spread_3m_dfr", _rate_step(gap),
+        f"The three-month interbank rate minus the deposit facility rate is {gap:+.2f} percentage points.",
+    )
+
+
+_EURO_NEUTRAL_REAL_RATE = 0.0
+_EURO_INFLATION_TARGET = 2.0
+
+
+def ecb_taylor_rule(packet: FomcMeetingPacket, round_id: str = "baseline") -> PredictionResult:
+    """Inflation-only Taylor rule for the deposit facility rate.
+
+    Uses a 0% neutral real rate (euro-area estimates sat near zero over the sample) and the
+    ECB's 2% target. The output-gap term is omitted because point-in-time unemployment
+    vintages are missing for most meetings; core inflation is preferred when available.
+    """
+    inflation = packet.derived_features.get("core_hicp_yoy")
+    if inflation is None:
+        inflation = packet.derived_features.get("hicp_yoy")
+    target = packet.derived_features.get("target_mid")
+    if inflation is None or target is None:
+        return _result(packet, round_id, "taylor_rule", 0, "HICP inflation or deposit rate is unavailable.", 1 / 3)
+    implied_rate = _EURO_NEUTRAL_REAL_RATE + inflation + 0.5 * (inflation - _EURO_INFLATION_TARGET)
+    return _result(
+        packet, round_id, "taylor_rule", _rate_step(implied_rate - target),
+        f"The inflation-only Taylor rule implies a {implied_rate:.2f}% rate against a {target:.2f}% deposit rate.",
+    )
+
+
 BASELINES = (
     BaselinePredictor("always_hold", always_hold),
     BaselinePredictor("spread_2y_effr", spread_2y_effr),
     BaselinePredictor("taylor_rule", taylor_rule),
 )
+
+ECB_BASELINES = (
+    BaselinePredictor("always_hold", always_hold),
+    BaselinePredictor("spread_3m_dfr", spread_3m_dfr),
+    BaselinePredictor("taylor_rule", ecb_taylor_rule),
+)
+
+BASELINES_BY_BANK = {"fed": BASELINES, "ecb": ECB_BASELINES}

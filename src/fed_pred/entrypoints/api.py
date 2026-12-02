@@ -12,16 +12,18 @@ from fastapi.responses import StreamingResponse
 
 from fed_pred.domain.anonymizer import build_anonymized_prompt
 from fed_pred.domain.exceptions import FedPredError
+from fed_pred.domain.banks import BANKS
 from fed_pred.infrastructure.storage import (
-    JsonEvaluationRepository, JsonlPredictionCheckpointStore, JsonPacketRepository,
+    JsonEvaluationRepository, JsonlPredictionCheckpointStore, JsonPacketRepository, bank_paths,
 )
 
 _DEFAULT_ROOT = Path(__file__).resolve().parents[3]
 
 
-def _build_state_payload(root: Path) -> dict[str, Any]:
-    eval_repo = JsonEvaluationRepository(root / "results")
-    checkpoints_store = JsonlPredictionCheckpointStore(root / "artifacts/predictions_cache.jsonl")
+def _build_state_payload(root: Path, bank: str = "fed") -> dict[str, Any]:
+    paths = bank_paths(root, bank)
+    eval_repo = JsonEvaluationRepository(paths.results)
+    checkpoints_store = JsonlPredictionCheckpointStore(paths.checkpoints)
     state = eval_repo.load_run_state()
     checkpoints = checkpoints_store.load()
     counts = Counter((item.round_id, item.model_name) for item in checkpoints)
@@ -56,26 +58,49 @@ def create_app(root: Path | None = None) -> FastAPI:
         allow_headers=["*"],
     )
 
-    def packet_repo() -> JsonPacketRepository:
-        return JsonPacketRepository(workspace / "data/pit/fomc_packets.json")
+    def checked(bank: str) -> str:
+        if bank not in BANKS:
+            raise HTTPException(status_code=404, detail=f"Unknown central bank: {bank}")
+        return bank
 
-    def checkpoint_store() -> JsonlPredictionCheckpointStore:
-        return JsonlPredictionCheckpointStore(workspace / "artifacts/predictions_cache.jsonl")
+    def packet_repo(bank: str) -> JsonPacketRepository:
+        return JsonPacketRepository(bank_paths(workspace, checked(bank)).packets)
 
-    def eval_repo() -> JsonEvaluationRepository:
-        return JsonEvaluationRepository(workspace / "results")
+    def checkpoint_store(bank: str) -> JsonlPredictionCheckpointStore:
+        return JsonlPredictionCheckpointStore(bank_paths(workspace, checked(bank)).checkpoints)
+
+    def eval_repo(bank: str) -> JsonEvaluationRepository:
+        return JsonEvaluationRepository(bank_paths(workspace, checked(bank)).results)
+
+    @app.get("/api/banks")
+    def list_banks() -> dict[str, Any]:
+        banks = []
+        for code, profile in BANKS.items():
+            try:
+                dates = sorted(packet.decision_date for packet in packet_repo(code).load())
+            except FedPredError:
+                dates = []
+            has_ai = any(item.round_id != "baseline" for item in checkpoint_store(code).load())
+            banks.append({
+                **profile.metadata(),
+                "meetings": len(dates),
+                "first_decision": dates[0].isoformat() if dates else None,
+                "last_decision": dates[-1].isoformat() if dates else None,
+                "has_ai": has_ai,
+            })
+        return {"banks": banks}
 
     @app.get("/api/health")
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
     @app.get("/api/state")
-    def get_state() -> dict[str, Any]:
-        return _build_state_payload(workspace)
+    def get_state(bank: str = "fed") -> dict[str, Any]:
+        return _build_state_payload(workspace, checked(bank))
 
     @app.get("/api/evaluation")
-    def get_evaluation() -> dict[str, Any]:
-        repo = eval_repo()
+    def get_evaluation(bank: str = "fed") -> dict[str, Any]:
+        repo = eval_repo(bank)
         evaluation = repo.load_evaluation()
         error_analysis = repo.load_error_analysis()
         if not evaluation:
@@ -83,12 +108,12 @@ def create_app(root: Path | None = None) -> FastAPI:
         return {**evaluation, "error_analysis": error_analysis.get("models", [])}
 
     @app.get("/api/meetings")
-    def list_meetings() -> dict[str, Any]:
+    def list_meetings(bank: str = "fed") -> dict[str, Any]:
         try:
-            packets = packet_repo().load()
+            packets = packet_repo(bank).load()
         except FedPredError:
             return {"meetings": []}
-        predictions = checkpoint_store().load()
+        predictions = checkpoint_store(bank).load()
         by_meeting: dict[str, list[dict[str, Any]]] = {}
         for pred in predictions:
             by_meeting.setdefault(pred.meeting_id, []).append(pred.to_dict())
@@ -101,26 +126,30 @@ def create_app(root: Path | None = None) -> FastAPI:
                 "ground_truth": packet.ground_truth.to_dict(),
                 "derived_features": dict(packet.derived_features),
                 "audit": dict(packet.audit),
+                "prev_statement_date": (
+                    packet.prev_statement.meeting_date.isoformat() if packet.prev_statement else None
+                ),
                 "predictions": by_meeting.get(packet.meeting_id, []),
             })
         return {"meetings": items}
 
     @app.get("/api/meetings/{meeting_id}")
-    def get_meeting_detail(meeting_id: str) -> dict[str, Any]:
+    def get_meeting_detail(meeting_id: str, bank: str = "fed") -> dict[str, Any]:
         try:
-            packets = packet_repo().load()
+            packets = packet_repo(bank).load()
         except FedPredError as error:
             raise HTTPException(status_code=404, detail=str(error)) from error
         match = next((p for p in packets if p.meeting_id == meeting_id), None)
         if match is None:
             raise HTTPException(status_code=404, detail=f"Meeting {meeting_id} not found")
-        preds = [p.to_dict() for p in checkpoint_store().load() if p.meeting_id == meeting_id]
+        preds = [p.to_dict() for p in checkpoint_store(bank).load() if p.meeting_id == meeting_id]
         return {
             "packet": match.to_dict(),
+            # The anonymizer only knows Fed statements and series, so other banks expose no prompt.
             "prompts": {
                 "v1": build_anonymized_prompt(match, "v1"),
                 "v2": build_anonymized_prompt(match, "v2"),
-            },
+            } if bank == "fed" else {},
             "predictions": preds,
         }
 

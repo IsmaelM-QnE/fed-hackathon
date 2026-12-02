@@ -1,4 +1,6 @@
-import type { EvaluationResponse, MeetingDetailResponse, StateResponse } from "./types";
+import type {
+  BankCode, BanksResponse, EvaluationResponse, MeetingDetailResponse, MeetingsResponse, StateResponse,
+} from "./types";
 
 async function fetchJson<T>(url: string): Promise<T> {
   const response = await fetch(url);
@@ -8,21 +10,13 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+const q = (bank: BankCode): string => `bank=${encodeURIComponent(bank)}`;
+
 export const api = {
-  getState: () => fetchJson<StateResponse>("/api/state"),
-  getEvaluation: () => fetchJson<EvaluationResponse>("/api/evaluation"),
-  getMeetingDetail: (meetingId: string) =>
-    fetchJson<MeetingDetailResponse>(`/api/meetings/${encodeURIComponent(meetingId)}`),
-  subscribeState: (onState: (state: StateResponse) => void): EventSource => {
-    const source = new EventSource("/api/stream");
-    source.addEventListener("state", (event) => {
-      try {
-        const parsed = JSON.parse((event as MessageEvent).data) as StateResponse;
-        onState(parsed);
-      } catch {
-        // ignore malformed heartbeat
-      }
-    });
-    return source;
-  },
+  getBanks: () => fetchJson<BanksResponse>("/api/banks"),
+  getState: (bank: BankCode) => fetchJson<StateResponse>(`/api/state?${q(bank)}`),
+  getEvaluation: (bank: BankCode) => fetchJson<EvaluationResponse>(`/api/evaluation?${q(bank)}`),
+  getMeetings: (bank: BankCode) => fetchJson<MeetingsResponse>(`/api/meetings?${q(bank)}`),
+  getMeetingDetail: (bank: BankCode, meetingId: string) =>
+    fetchJson<MeetingDetailResponse>(`/api/meetings/${encodeURIComponent(meetingId)}?${q(bank)}`),
 };

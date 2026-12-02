@@ -8,8 +8,8 @@ from datetime import date, timedelta
 from operator import attrgetter
 from threading import Lock
 
+from fed_pred.domain.banks import FED, BankProfile
 from fed_pred.domain.exceptions import DataFetchError, LeakageViolationError, PredictionError
-from fed_pred.domain.features import MACRO_SERIES, MARKET_SERIES, TARGET_SERIES, derive_features
 from fed_pred.domain.leakage_guard import assert_no_future_dates, validate_packet_no_leakage
 from fed_pred.domain.metrics import compute_evaluation_metrics
 from fed_pred.domain.models import (
@@ -62,15 +62,44 @@ def _rate_decision(
     )
 
 
+def _lagged_rate_decision(
+    decision_date: date, next_date: date | None, targets: dict[date, tuple[float, float]],
+    target_dates: list[date], window_days: int,
+) -> tuple[RateDecision, date, date]:
+    """Label a decision whose rate takes effect days later, without reaching the next meeting."""
+    post_limit = decision_date + window_days * _DAY
+    if next_date is not None:
+        post_limit = min(post_limit, next_date - _DAY)
+    pre_index = bisect_right(target_dates, decision_date - _DAY) - 1
+    post_index = bisect_right(target_dates, post_limit) - 1
+    if pre_index < 0:
+        raise DataFetchError(f"No pre-decision policy rate for {decision_date}")
+    if post_index < 0 or target_dates[post_index] < decision_date:
+        raise DataFetchError(f"No post-decision policy rate for {decision_date}")
+    pre_date, post_date = target_dates[pre_index], target_dates[post_index]
+    prev_upper, prev_lower = targets[pre_date]
+    upper, lower = targets[post_date]
+    delta = round(((upper + lower) - (prev_upper + prev_lower)) * 50)
+    return (
+        RateDecision(
+            decision_date, upper, lower, prev_upper, prev_lower, delta, RateDirection.from_delta(delta),
+        ),
+        pre_date,
+        post_date,
+    )
+
+
 class BuildPointInTimeDataset:
     def __init__(
         self, calendar: FedCalendarRepository, macro: MacroVintageRepository,
-        market: MarketSeriesRepository, packets: PacketRepository,
+        market: MarketSeriesRepository, packets: PacketRepository, profile: BankProfile = FED,
     ) -> None:
         self.calendar = calendar
         self.vintages = macro
         self.targets = market
         self.packets = packets
+        self.profile = profile
+        self._latest_obs: dict[str, str] = {}
 
     def _vintage(self, series_id: str, cutoff: date) -> Sequence[MacroVintagePoint]:
         points = self.vintages.fetch_vintage(series_id, cutoff)
@@ -78,13 +107,32 @@ class BuildPointInTimeDataset:
                                (point.vintage_date for point in points))
         if any(point.vintage_date != cutoff for point in points):
             raise LeakageViolationError(f"{series_id} must use the exact cutoff vintage")
-        if (not points and series_id in MACRO_SERIES) or any(point.series_id != series_id for point in points):
+        if (not points and series_id in self.profile.required_series) or any(
+            point.series_id != series_id for point in points
+        ):
             raise DataFetchError(f"Invalid {series_id} observations for vintage {cutoff}")
+        return self._fresh(series_id, cutoff, points)
+
+    def _fresh(
+        self, series_id: str, cutoff: date, points: Sequence[MacroVintagePoint],
+    ) -> Sequence[MacroVintagePoint]:
+        """Drop a series whose vintage stopped updating, so stale levels never pose as current."""
+        max_age = self.profile.max_obs_age_days.get(series_id)
+        if max_age is None:
+            return points
+        if not points:
+            self._latest_obs[series_id] = "unavailable"
+            return points
+        latest = max(point.obs_date for point in points)
+        if (cutoff - latest).days > max_age:
+            self._latest_obs[series_id] = f"{latest.isoformat()} (stale, excluded)"
+            return ()
+        self._latest_obs[series_id] = latest.isoformat()
         return points
 
     def _market_snapshot(self, cutoff: date) -> dict[str, MarketObservation]:
         latest = {}
-        for series_id in MARKET_SERIES:
+        for series_id in self.profile.market_series:
             points = self._vintage(series_id, cutoff)
             if points:
                 point = max(points, key=attrgetter("obs_date"))
@@ -95,17 +143,19 @@ class BuildPointInTimeDataset:
         statements = sorted(self.calendar.list_statements(), key=attrgetter("meeting_date"))
         dates = [statement.meeting_date for statement in statements]
         if len(set(dates)) != len(dates):
-            raise DataFetchError("The Fed calendar contains duplicate statement dates")
+            raise DataFetchError("The policy calendar contains duplicate statement dates")
         if not any(2015 <= day.year <= 2025 for day in dates):
-            raise DataFetchError("The Fed calendar contains no statements for the dataset period")
+            raise DataFetchError("The policy calendar contains no statements for the dataset period")
 
         target_levels = {}
-        for series_id in TARGET_SERIES:
+        for series_id in self.profile.target_series:
             history = self.targets.fetch_daily(series_id)
             if any(point.series_id != series_id for point in history):
                 raise DataFetchError(f"Invalid observations for {series_id}")
             target_levels[series_id] = {point.obs_date: point.value for point in history}
-        uppers, lowers = (target_levels[series_id] for series_id in TARGET_SERIES)
+        # A single policy rate is stored as a zero-width range.
+        uppers = target_levels[self.profile.target_series[0]]
+        lowers = target_levels[self.profile.target_series[-1]]
         targets = {day: (uppers[day], lowers[day]) for day in uppers.keys() & lowers.keys()}
         target_dates = sorted(targets)
 
@@ -115,15 +165,22 @@ class BuildPointInTimeDataset:
                 continue
             cutoff = decision_date - _DAY
             next_date = dates[index + 1] if index + 1 < len(dates) else None
-            decision, pre_date, post_date = _rate_decision(decision_date, next_date, targets, target_dates)
+            window = self.profile.label_window_days
+            if window is None:
+                decision, pre_date, post_date = _rate_decision(decision_date, next_date, targets, target_dates)
+            else:
+                decision, pre_date, post_date = _lagged_rate_decision(
+                    decision_date, next_date, targets, target_dates, window,
+                )
+            self._latest_obs = {}
 
             # Eighteen calendar-month lags cover YoY inflation momentum six months back.
             macro = {
                 series_id: sorted(self._vintage(series_id, cutoff), key=attrgetter("obs_date"))[-19:]
-                for series_id in MACRO_SERIES
+                for series_id in self.profile.macro_series
             }
             latest = self._market_snapshot(cutoff)
-            features = derive_features(macro, latest, (decision.prev_upper + decision.prev_lower) / 2)
+            features = self.profile.derive(macro, latest, (decision.prev_upper + decision.prev_lower) / 2)
             packet = FomcMeetingPacket(
                 meeting_id=f"M-{len(packets) + 1:03d}",
                 decision_date=decision_date,
@@ -137,6 +194,8 @@ class BuildPointInTimeDataset:
                     "macro_vintage_date": cutoff.isoformat(),
                     "pre_target_obs_date": pre_date.isoformat(),
                     "post_target_obs_date": post_date.isoformat(),
+                    **self.profile.audit_notes(macro),
+                    **{f"latest_obs_{series_id}": status for series_id, status in self._latest_obs.items()},
                 },
             )
             validate_packet_no_leakage(packet)

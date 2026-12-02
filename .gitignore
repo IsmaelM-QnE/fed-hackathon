@@ -11,3 +11,4 @@ results/*.lock
 .env.*
 .DS_Store
 *.log
+*.egg-info/
