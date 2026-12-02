@@ -15,10 +15,15 @@ _BACKOFF_SECONDS = (1, 2, 4)
 _T = TypeVar("_T")
 
 
-def fetch_text(client: httpx.Client, url: str, params: dict[str, str] | None = None) -> str:
+def fetch_text(
+    client: httpx.Client, url: str, params: dict[str, str] | None = None, missing_ok: bool = False,
+) -> str:
+    """Fetch text with bounded retries. With `missing_ok`, a 404 yields an empty document."""
     for delay in (*_BACKOFF_SECONDS, None):
         try:
             response = client.get(url, params=params)
+            if missing_ok and response.status_code == 404:
+                return ""
             response.raise_for_status()
             return response.text
         except httpx.HTTPStatusError as error:
@@ -35,12 +40,12 @@ def fetch_text(client: httpx.Client, url: str, params: dict[str, str] | None = N
 
 def fetch_cached(
     client: httpx.Client, path: Path, url: str, parse: Callable[[str], _T],
-    params: dict[str, str] | None = None,
+    params: dict[str, str] | None = None, missing_ok: bool = False,
 ) -> _T:
     try:
         content = path.read_text(encoding="utf-8")
     except FileNotFoundError:
-        content = fetch_text(client, url, params)
+        content = fetch_text(client, url, params, missing_ok)
         result = parse(content)
         atomic_write_text(path, content)
         return result

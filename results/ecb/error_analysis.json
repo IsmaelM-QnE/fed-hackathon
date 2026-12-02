@@ -1,0 +1,1007 @@
+{
+  "models": [
+    {
+      "round_id": "baseline",
+      "model_name": "always_hold",
+      "slices": {
+        "turning_points": {
+          "total_meetings": 6,
+          "direction_error_count": 6,
+          "exact_bps_error_count": 6,
+          "errors": [
+            {
+              "meeting_id": "M-008",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-010",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-038",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-061",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-076",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-078",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            }
+          ]
+        },
+        "cut_errors": {
+          "total_meetings": 11,
+          "direction_error_count": 11,
+          "exact_bps_error_count": 11,
+          "errors": [
+            {
+              "meeting_id": "M-008",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-010",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-038",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-076",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-078",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-079",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-080",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-081",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-082",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-083",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-084",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            }
+          ]
+        },
+        "hold_errors": {
+          "total_meetings": 67,
+          "direction_error_count": 0,
+          "exact_bps_error_count": 0,
+          "errors": []
+        },
+        "hike_errors": {
+          "total_meetings": 10,
+          "direction_error_count": 10,
+          "exact_bps_error_count": 10,
+          "errors": [
+            {
+              "meeting_id": "M-061",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-062",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 75,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-063",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 75,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-064",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-065",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-066",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-067",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-068",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-069",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-070",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 25,
+              "predicted_delta_bps": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "round_id": "baseline",
+      "model_name": "spread_3m_dfr",
+      "slices": {
+        "turning_points": {
+          "total_meetings": 6,
+          "direction_error_count": 5,
+          "exact_bps_error_count": 6,
+          "errors": [
+            {
+              "meeting_id": "M-008",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-010",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-038",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-061",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-076",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-078",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            }
+          ]
+        },
+        "cut_errors": {
+          "total_meetings": 11,
+          "direction_error_count": 11,
+          "exact_bps_error_count": 11,
+          "errors": [
+            {
+              "meeting_id": "M-008",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-010",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-038",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-076",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-078",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-079",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-080",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-081",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-082",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-083",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-084",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            }
+          ]
+        },
+        "hold_errors": {
+          "total_meetings": 67,
+          "direction_error_count": 0,
+          "exact_bps_error_count": 0,
+          "errors": []
+        },
+        "hike_errors": {
+          "total_meetings": 10,
+          "direction_error_count": 8,
+          "exact_bps_error_count": 10,
+          "errors": [
+            {
+              "meeting_id": "M-061",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-062",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 75,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-063",
+              "actual_direction": "hike",
+              "predicted_direction": "cut",
+              "actual_delta_bps": 75,
+              "predicted_delta_bps": -25
+            },
+            {
+              "meeting_id": "M-064",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-065",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-066",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-067",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-068",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-069",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-070",
+              "actual_direction": "hike",
+              "predicted_direction": "hold",
+              "actual_delta_bps": 25,
+              "predicted_delta_bps": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "round_id": "baseline",
+      "model_name": "taylor_rule",
+      "slices": {
+        "turning_points": {
+          "total_meetings": 6,
+          "direction_error_count": 3,
+          "exact_bps_error_count": 4,
+          "errors": [
+            {
+              "meeting_id": "M-008",
+              "actual_direction": "cut",
+              "predicted_direction": "hike",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-010",
+              "actual_direction": "cut",
+              "predicted_direction": "hike",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-038",
+              "actual_direction": "cut",
+              "predicted_direction": "hike",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-061",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 25
+            }
+          ]
+        },
+        "cut_errors": {
+          "total_meetings": 11,
+          "direction_error_count": 8,
+          "exact_bps_error_count": 8,
+          "errors": [
+            {
+              "meeting_id": "M-008",
+              "actual_direction": "cut",
+              "predicted_direction": "hike",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-010",
+              "actual_direction": "cut",
+              "predicted_direction": "hike",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-038",
+              "actual_direction": "cut",
+              "predicted_direction": "hike",
+              "actual_delta_bps": -10,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-080",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-081",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-082",
+              "actual_direction": "cut",
+              "predicted_direction": "hike",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-083",
+              "actual_direction": "cut",
+              "predicted_direction": "hold",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 0
+            },
+            {
+              "meeting_id": "M-084",
+              "actual_direction": "cut",
+              "predicted_direction": "hike",
+              "actual_delta_bps": -25,
+              "predicted_delta_bps": 25
+            }
+          ]
+        },
+        "hold_errors": {
+          "total_meetings": 67,
+          "direction_error_count": 57,
+          "exact_bps_error_count": 57,
+          "errors": [
+            {
+              "meeting_id": "M-006",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-007",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-009",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-011",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-012",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-013",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-014",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-015",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-016",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-017",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-018",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-019",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-020",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-021",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-022",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-023",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-024",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-025",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-026",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-027",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-028",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-029",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-030",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-031",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-032",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-033",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-034",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-035",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-036",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-037",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-039",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-040",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-041",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-042",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-043",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-044",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-045",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-046",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-050",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-051",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-052",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-053",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-054",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-055",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-056",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-057",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-058",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-059",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-060",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-071",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-072",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-075",
+              "actual_direction": "hold",
+              "predicted_direction": "cut",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": -25
+            },
+            {
+              "meeting_id": "M-077",
+              "actual_direction": "hold",
+              "predicted_direction": "cut",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": -25
+            },
+            {
+              "meeting_id": "M-085",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-086",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-087",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-088",
+              "actual_direction": "hold",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 0,
+              "predicted_delta_bps": 25
+            }
+          ]
+        },
+        "hike_errors": {
+          "total_meetings": 10,
+          "direction_error_count": 0,
+          "exact_bps_error_count": 6,
+          "errors": [
+            {
+              "meeting_id": "M-061",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-062",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 75,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-063",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 75,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-064",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-065",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 25
+            },
+            {
+              "meeting_id": "M-066",
+              "actual_direction": "hike",
+              "predicted_direction": "hike",
+              "actual_delta_bps": 50,
+              "predicted_delta_bps": 25
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
