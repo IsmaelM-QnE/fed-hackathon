@@ -71,7 +71,7 @@ El selector **Federal Reserve / European Central Bank** de la barra superior cam
 **Lidera:** Ismael
 
 * **`1:00–1:25`**
-  * `[PANTALLA: Overview, tarjeta Federal Reserve. Señalar la llamada del modelo, las tres barras de probabilidad y la marca "Incorrect".]`
+  * `[PANTALLA: Overview, tarjeta Federal Reserve. Señalar la llamada del modelo, las barras de probabilidad por nivel de tipos y la marca "Incorrect".]`
   * `[VOZ - Ismael: "Esta es la pantalla principal. Para la última reunión del dataset, diciembre de 2025, el modelo esperaba mantener tipos con un 68% de confianza y la Fed bajó 25 puntos básicos. Lo enseñamos fallando a propósito: la tarjeta muestra siempre la distribución completa y el resultado real, acierte o no. Y es un backtest histórico, no una predicción en vivo; lo dice el aviso de arriba."]`
 
 * **`1:25–2:15`**
