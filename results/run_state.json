@@ -1,0 +1,12 @@
+{
+  "phase": "run-predictor",
+  "status": "paused",
+  "model_name": "gpt-6-luna",
+  "round_id": "round_2",
+  "completed_meetings": 45,
+  "total_meetings": 89,
+  "last_meeting_id": "M-045",
+  "input_tokens": 609903,
+  "cached_input_tokens": 480896,
+  "output_tokens": 8482
+}

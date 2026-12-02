@@ -5,5 +5,9 @@ __pycache__/
 node_modules/
 frontend/dist/
 data/raw/
+artifacts/*.lock
+results/*.lock
+.env
+.env.*
 .DS_Store
 *.log

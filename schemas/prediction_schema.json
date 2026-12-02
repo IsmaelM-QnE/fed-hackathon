@@ -10,7 +10,7 @@
     },
     "delta_bps": {
       "type": "integer",
-      "enum": [-75, -50, -25, 0, 25, 50, 75]
+      "enum": [-100, -75, -50, -25, 0, 25, 50, 75]
     },
     "confidence": {
       "type": "number",
